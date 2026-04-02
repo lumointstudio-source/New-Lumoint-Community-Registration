@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Join Lumoint Community — Gen Luminary</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  :root {
+    --navy: #0b1628;
+    --navy-mid: #112040;
+    --teal: #00c4b4;
+    --teal-dim: #00957f;
+    --teal-glow: rgba(0,196,180,0.18);
+    --white: #f0f6ff;
+    --muted: #7a96b8;
+    --card-bg: rgba(17,32,64,0.75);
+    --border: rgba(0,196,180,0.2);
+    --error: #ff6b6b;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── BACKGROUND ─── */
+  .bg-canvas {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 480px; height: 480px; background: var(--teal); top: -120px; left: -100px; animation-delay: 0s; }
+  .orb-2 { width: 360px; height: 360px; background: #1a4f8c; bottom: -80px; right: -80px; animation-delay: 3s; }
+  .orb-3 { width: 240px; height: 240px; background: var(--teal-dim); top: 40%; right: 10%; animation-delay: 6s; }
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 40px) scale(1.08); }
+  }
+  .grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,196,180,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,196,180,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* ─── LAYOUT ─── */
+  .page-wrap {
+    position: relative; z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    text-align: center;
+    padding: 64px 0 48px;
+    animation: fadeUp 0.8s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .bulb-svg { width: 64px; height: 64px; }
+  .bulb-anim { animation: pulse-glow 2.5s ease-in-out infinite; }
+  @keyframes pulse-glow {
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(0,196,180,0.5)); }
+    50%       { filter: drop-shadow(0 0 24px rgba(0,196,180,0.9)); }
+  }
+
+  .brand-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .brand-name span {
+    color: var(--teal);
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--teal);
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto 24px;
+    line-height: 1.7;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-glow);
+    border: 1px solid var(--border);
+    color: var(--teal);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+  }
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%,100% { opacity:1; } 50% { opacity:0.2; }
+  }
+
+  /* ─── FORM CARD ─── */
+  .form-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px 36px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    animation: fadeUp 0.8s ease 0.2s both;
+    box-shadow: 0 0 60px rgba(0,196,180,0.06), 0 24px 60px rgba(0,0,0,0.4);
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 32px 0 20px;
+  }
+  .section-label:first-child { margin-top: 0; }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-icon { font-size: 1rem; }
+
+  /* ─── FIELDS ─── */
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 7px;
+    letter-spacing: 0.01em;
+  }
+  .field label .req { color: var(--teal); margin-left: 2px; }
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field textarea,
+  .field select {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(0,196,180,0.18);
+    border-radius: 12px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0,196,180,0.12);
+    background: rgba(0,196,180,0.05);
+  }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .field select option { background: var(--navy-mid); color: var(--white); }
+
+  /* ─── CHECKBOX / RADIO ─── */
+  .check-group { display: flex; flex-direction: column; gap: 10px; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid rgba(0,196,180,0.14);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+  .check-item:hover { border-color: var(--teal); background: rgba(0,196,180,0.05); }
+  .check-item input[type="checkbox"],
+  .check-item input[type="radio"] { display: none; }
+  .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--muted);
+    border-radius: 5px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .radio-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .check-item input:checked ~ .check-box {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .check-item input:checked ~ .check-box::after {
+    content: '✓';
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .check-item input:checked ~ .radio-box {
+    border-color: var(--teal);
+  }
+  .check-item input:checked ~ .radio-box::after {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--teal);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .check-item input:checked ~ .item-label { color: var(--white); }
+  .item-label { font-size: 0.9rem; color: var(--muted); transition: color 0.2s; }
+
+  .other-input {
+    display: none;
+    margin-top: 10px;
+  }
+  .other-input.visible { display: block; }
+
+  /* ─── TWO COLUMN ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ─── SUBMIT ─── */
+  .submit-wrap { margin-top: 32px; text-align: center; }
+  .btn-submit {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--teal), #00957f);
+    color: var(--navy);
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 16px 44px;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 32px rgba(0,196,180,0.3);
+  }
+  .btn-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,196,180,0.45); }
+  .btn-submit:hover::before { opacity: 1; }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .btn-arrow { transition: transform 0.2s; }
+  .btn-submit:hover .btn-arrow { transform: translateX(4px); }
+
+  /* ─── LOADING SPINNER ─── */
+  .spinner {
+    display: none;
+    width: 18px; height: 18px;
+    border: 2px solid rgba(11,22,40,0.3);
+    border-top-color: var(--navy);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ─── SUCCESS STATE ─── */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .success-icon {
+    width: 80px; height: 80px;
+    background: var(--teal-glow);
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 2rem;
+    animation: pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .success-screen h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .success-screen p { color: var(--muted); line-height: 1.7; max-width: 420px; margin: 0 auto; }
+  .success-screen .tagline {
+    margin-top: 28px;
+    font-style: italic;
+    color: var(--teal);
+    font-size: 0.95rem;
+    font-weight: 300;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+
+  /* ─── ERROR MESSAGE ─── */
+  .form-error {
+    color: var(--error);
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none;
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1e3a5f;
+    border: 1px solid var(--teal);
+    color: var(--white);
+    font-size: 0.88rem;
+    padding: 12px 24px;
+    border-radius: 100px;
+    z-index: 999;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .footer strong { color: var(--teal); }
+
+  /* ─── LAUNCH HERO ELEMENTS ─── */
+  .launch-banner {
+    text-align: center;
+    padding: 56px 0 20px;
+    animation: fadeUp 0.8s ease both;
+    position: relative;
+  }
+
+  /* Metallic orbit sphere */
+  .orbit-sphere {
+    display: inline-block;
+    position: relative;
+    width: 180px; height: 180px;
+    margin: 0 auto 28px;
+  }
+  .sphere-core {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #1e4d6b 0%, #0b1628 60%, #051020 100%);
+    box-shadow:
+      0 0 60px rgba(0,196,180,0.35),
+      0 0 120px rgba(0,196,180,0.15),
+      inset 0 0 40px rgba(0,196,180,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .sphere-core::before {
+    content: '';
+    position: absolute;
+    top: 12%; left: 18%;
+    width: 30%; height: 20%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: rotate(-20deg);
+  }
+  /* Latitude lines */
+  .sphere-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,196,180,0.4), transparent);
+    border-radius: 50%;
+    transform-origin: center;
+  }
+  .sphere-line:nth-child(1) { top: 25%; transform: scaleX(0.85); }
+  .sphere-line:nth-child(2) { top: 40%; transform: scaleX(1); }
+  .sphere-line:nth-child(3) { top: 55%; transform: scaleX(1); }
+  .sphere-line:nth-child(4) { top: 70%; transform: scaleX(0.85); }
+  /* Meridian */
+  .sphere-meridian {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 1px;
+    left: 50%;
+    background: linear-gradient(180deg, transparent, rgba(0,196,180,0.35), transparent);
+    animation: meridian-spin 8s linear infinite;
+    transform-origin: center;
+  }
+  @keyframes meridian-spin {
+    to { transform: rotateY(360deg); }
+  }
+
+  /* Orbit rings around sphere */
+  .orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0,196,180,0.3);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: orbit-rotate var(--spd, 6s) linear infinite;
+  }
+  .orbit-ring-1 {
+    width: 220px; height: 220px;
+    --spd: 7s;
+    border-color: rgba(0,196,180,0.2);
+    transform: translate(-50%, -50%) rotateX(70deg);
+  }
+  .orbit-ring-2 {
+    width: 250px; height: 250px;
+    --spd: 11s;
+    border-color: rgba(100,160,255,0.15);
+    transform: translate(-50%, -50%) rotateX(70deg) rotateZ(45deg);
+    animation-direction: reverse;
+  }
+  @keyframes orbit-rotate {
+    to { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(360deg); }
+  }
+
+  /* Bulb icon on sphere */
+  .sphere-bulb {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -55%);
+    opacity: 0.7;
+    filter: drop-shadow(0 0 8px rgba(0,196,180,0.9));
+  }
+
+  /* Sparkle stars */
+  .sparkle {
+    position: absolute;
+    pointer-events: none;
+    animation: sparkle-pop var(--dur,1.8s) ease-in-out var(--delay,0s) infinite;
+  }
+  @keyframes sparkle-pop {
+    0%,100% { opacity:0.2; transform: scale(0.6) rotate(0deg); }
+    50%      { opacity:1;   transform: scale(1)   rotate(45deg); }
+  }
+  .sparkle svg { width: var(--sz,24px); height: var(--sz,24px); }
+
+  /* Corner 3D elements (orbit ball top-left, prism top-right) */
+  .corner-el {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .hero-relative { position: relative; overflow: visible; }
+
+  /* Glowing hands */
+  .hands-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 60px;
+    margin-top: -20px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hand-wrap {
+    position: relative;
+    animation: hand-float 3s ease-in-out infinite alternate;
+  }
+  .hand-wrap:nth-child(2) { animation-delay: 1s; animation-direction: alternate-reverse; }
+  @keyframes hand-float {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-10px); }
+  }
+  .hand-star {
+    position: absolute;
+    top: -22px; left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 8px white);
+    animation: star-pulse 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes star-pulse {
+    from { opacity:0.7; transform: translateX(-50%) scale(0.8); }
+    to   { opacity:1;   transform: translateX(-50%) scale(1.2); }
+  }
+
+  /* Date pill badge */
+  .date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(11,22,40,0.7);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 10px 28px;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.01em;
+    margin: 16px auto 0;
+    backdrop-filter: blur(10px);
+  }
+  .date-pill span { color: var(--muted); font-weight: 400; font-family: 'DM Sans', sans-serif; }
+
+  /* LUMOINT COMMUNITY LAUNCH headline */
+  .launch-headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .launch-headline .line1,
+  .launch-headline .line2 {
+    display: block;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    color: var(--white);
+  }
+  .launch-headline .line3 {
+    display: block;
+    font-size: clamp(3rem, 11vw, 5.5rem);
+    background: linear-gradient(90deg, #00c4b4, #00957f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(0,196,180,0.5));
+  }
+
+  /* ─── PROGRESS DOTS ─── */
+  .progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 32px;
+  }
+  .progress-dots span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: all 0.3s;
+  }
+  .progress-dots span.active {
+    background: var(--teal);
+    width: 24px;
+    border-radius: 3px;
+  }
+
+  /* Floating particles */
+  .particle {
+    position: fixed;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0;
+    pointer-events: none;
+    animation: float-up var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+    left: var(--x, 50%);
+    bottom: -10px;
+  }
+  @keyframes float-up {
+    0%   { opacity: 0; transform: translateY(0) scale(0); }
+    10%  { opacity: 0.6; transform: translateY(-60px) scale(1); }
+    90%  { opacity: 0.2; }
+    100% { opacity: 0; transform: translateY(-100vh) scale(0.3); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-canvas">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid-lines"></div>
+</div>
+
+<!-- Floating particles -->
+<div class="particle" style="--x:10%;--dur:9s;--delay:0s"></div>
+<div class="particle" style="--x:25%;--dur:12s;--delay:2s"></div>
+<div class="particle" style="--x:45%;--dur:7s;--delay:4s"></div>
+<div class="particle" style="--x:65%;--dur:11s;--delay:1s"></div>
+<div class="particle" style="--x:80%;--dur:8s;--delay:5s"></div>
+<div class="particle" style="--x:90%;--dur:10s;--delay:3s"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<div class="page-wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-wrap">
+      <svg class="bulb-svg bulb-anim" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="4" x2="40" y2="14" stroke="#00c4b4" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="62" y1="10" x2="57" y2="19" stroke="#00c4b4" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="76" y1="28" x2="67" y2="32" stroke="#00c4b4" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="76" y1="52" x2="67" y2="48" stroke="#00c4b4" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="18" y1="10" x2="23" y2="19" stroke="#00c4b4" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="4"  y1="28" x2="13" y2="32" stroke="#00c4b4" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="4"  y1="52" x2="13" y2="48" stroke="#00c4b4" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="40" cy="40" r="18" stroke="#00c4b4" stroke-width="2.5"/>
+        <line x1="33" y1="62" x2="47" y2="62" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="34" y1="68" x2="46" y2="68" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="35" y1="74" x2="45" y2="74" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-name">Lum<span>o</span>int</div>
+    </div>
+    <div class="badge">Gen Luminary — Registration Open</div>
+    <br/><br/>
+    <h1>Lumoint Community<br/><em>Registration</em></h1>
+    <p>Join a collective of creators, builders, and leaders turning bold ideas into real-world solutions.</p>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="form-card" id="formCard">
+    <div class="progress-dots">
+      <span class="active" id="dot1"></span>
+      <span id="dot2"></span>
+      <span id="dot3"></span>
+      <span id="dot4"></span>
+    </div>
+
+    <form id="regForm" novalidate>
+
+      <!-- SECTION 1 -->
+      <div class="section-label"><span class="section-icon">🧾</span> Basic Information</div>
+
+      <div class="two-col">
+        <div class="field">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" name="full_name" placeholder="Your full name" required/>
+        </div>
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" name="email" placeholder="you@example.com" required/>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label>Phone / WhatsApp <span class="req">*</span></label>
+          <input type="tel" name="phone" placeholder="+1 234 567 8900" required/>
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <select name="gender">
+            <option value="" disabled selected>Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label>City <span class="req">*</span></label>
+          <input type="text" name="city" placeholder="City" required/>
+        </div>
+        <div class="field">
+          <label>Country <span class="req">*</span></label>
+          <input type="text" name="country" placeholder="Country" required/>
+        </div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div class="section-label"><span class="section-icon">🎯</span> Identity & Interests</div>
+
+      <div class="field">
+        <label>Which best describes you? <span class="req">*</span> <span style="font-weight:300">(select all that apply)</span></label>
+        <div class="check-group" id="identityGroup">
+          <label class="check-item"><input type="checkbox" name="identity" value="Creative (Designer, Photographer, etc.)"/><div class="check-box"></div><span class="item-label">🎨 Creative — Designer, Photographer, etc.</span></label>
+          <label class="check-item"><input type="checkbox" name="identity" value="Techie (Developer, Web3, etc.)"/><div class="check-box"></div><span class="item-label">💻 Techie — Developer, Web3, etc.</span></label>
+          <label class="check-item"><input type="checkbox" name="identity" value="Aspiring Leader"/><div class="check-box"></div><span class="item-label">🌟 Aspiring Leader</span></label>
+          <label class="check-item"><input type="checkbox" name="identity" value="Founder / Business Owner"/><div class="check-box"></div><span class="item-label">🚀 Founder / Business Owner</span></label>
+          <label class="check-item"><input type="checkbox" name="identity" value="Freelancer"/><div class="check-box"></div><span class="item-label">🔗 Freelancer</span></label>
+          <label class="check-item"><input type="checkbox" name="identity" value="Student"/><div class="check-box"></div><span class="item-label">📚 Student</span></label>
+          <label class="check-item" id="otherIdentityLabel"><input type="checkbox" name="identity" value="Other" id="otherIdentityCheck"/><div class="check-box"></div><span class="item-label">✏️ Other</span></label>
+          <div class="other-input" id="otherIdentityInput"><input type="text" name="identity_other" placeholder="Tell us more…"/></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>What field are you in or interested in? <span class="req">*</span></label>
+        <input type="text" name="field_interest" placeholder="e.g. Digital Marketing, Software Engineering, Finance…" required/>
+      </div>
+
+      <!-- SECTION 3 -->
+      <div class="section-label"><span class="section-icon">🚀</span> Growth & Intentionality</div>
+
+      <div class="field">
+        <label>Why are you joining Lumoint Community? <span class="req">*</span></label>
+        <textarea name="why_joining" placeholder="Share your reason — we'd love to know what brought you here…" required></textarea>
+      </div>
+
+      <div class="field">
+        <label>What are you currently trying to improve or achieve?</label>
+        <textarea name="goals" placeholder="e.g. build a brand, get clients, grow skills, leadership…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Are you willing to commit time weekly to your growth? <span class="req">*</span></label>
+        <div class="check-group">
+          <label class="check-item"><input type="radio" name="commitment" value="Yes, absolutely" required/><div class="radio-box"></div><span class="item-label">✅ Yes, absolutely</span></label>
+          <label class="check-item"><input type="radio" name="commitment" value="I'll try"/><div class="radio-box"></div><span class="item-label">🤞 I'll try</span></label>
+          <label class="check-item"><input type="radio" name="commitment" value="Not sure yet"/><div class="radio-box"></div><span class="item-label">🤔 Not sure yet</span></label>
+        </div>
+      </div>
+
+      <!-- SECTION 4 -->
+      <div class="section-label"><span class="section-icon">💡</span> Engagement & Value</div>
+
+      <div class="field">
+        <label>What kind of value would you love to get from this community?</label>
+        <textarea name="desired_value" placeholder="e.g. mentorship, networking, tools, opportunities…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>I'd be interested in: <span style="font-weight:300">(select all that apply)</span></label>
+        <div class="check-group">
+          <label class="check-item"><input type="checkbox" name="interests" value="Attending monthly webinars (Lumoint Sessions)"/><div class="check-box"></div><span class="item-label">🎙️ Attending monthly webinars (Lumoint Sessions)</span></label>
+          <label class="check-item"><input type="checkbox" name="interests" value="Receiving weekly newsletters"/><div class="check-box"></div><span class="item-label">📰 Receiving weekly newsletters</span></label>
+          <label class="check-item"><input type="checkbox" name="interests" value="Networking with other members"/><div class="check-box"></div><span class="item-label">🤝 Networking with other members</span></label>
+          <label class="check-item"><input type="checkbox" name="interests" value="Opportunities (jobs, gigs, collaborations)"/><div class="check-box"></div><span class="item-label">🌐 Opportunities — jobs, gigs, collaborations</span></label>
+        </div>
+      </div>
+
+      <!-- SECTION 5 -->
+      <div class="section-label"><span class="section-icon">🌟</span> Optional</div>
+
+      <div class="field">
+        <label>Social media handle or portfolio link</label>
+        <input type="text" name="social_handle" placeholder="@handle or https://yourportfolio.com"/>
+      </div>
+
+      <div class="field">
+        <label>Anything else you'd like us to know?</label>
+        <textarea name="anything_else" placeholder="Speak freely — we're listening…"></textarea>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="submit-wrap">
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span class="spinner" id="spinner"></span>
+          <span id="btnText">Join the Community</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <p style="margin-top:14px; color:var(--muted); font-size:0.78rem;">Your info is safe with us. No spam, ever.</p>
+      </div>
+
+    </form>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">💡</div>
+      <h2>You're In, Luminary!</h2>
+      <p>Welcome to the Lumoint Community. We've received your registration and we'll be in touch soon.</p>
+      <p class="tagline">"Welcome to the Lumoint Community, where ideas are illuminated and solutions are created."</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>© 2026 <strong>Lumoint Community</strong> — Gen Luminary Program</p>
+    <p style="margin-top:6px;">Built with 💡 for the next generation of leaders</p>
+  </div>
+</div>
+
+<script>
+// ─── EmailJS Init ───────────────────────────────────────────────────────────
+// SETUP INSTRUCTIONS:
+// 1. Go to https://www.emailjs.com/ and create a free account
+// 2. Add an Email Service (Gmail recommended) → copy your Service ID
+// 3. Create an Email Template → use the variables below → copy Template ID
+// 4. Copy your Public Key from Account > API Keys
+// 5. Replace the 4 placeholder values below
+
+const EMAILJS_PUBLIC_KEY  = "LkRC3gLndSl9hMDVy";
+const EMAILJS_SERVICE_ID  = "service_wubkn97";
+const EMAILJS_TEMPLATE_ID = "template_mi67v8i";
+const YOUR_EMAIL          = "lumointstudio@gmail.com";
+
+emailjs.init(EMAILJS_PUBLIC_KEY);
+
+// ─── Other checkbox toggle ───────────────────────────────────────────────────
+document.getElementById('otherIdentityCheck').addEventListener('change', function () {
+  document.getElementById('otherIdentityInput').classList.toggle('visible', this.checked);
+});
+
+// ─── Progress dots on scroll ────────────────────────────────────────────────
+function updateProgress() {
+  const form = document.getElementById('regForm');
+  const sections = form.querySelectorAll('.section-label');
+  const scrollY = window.scrollY + window.innerHeight * 0.4;
+  let active = 0;
+  sections.forEach((s, i) => {
+    if (s.getBoundingClientRect().top + window.scrollY < scrollY) active = i + 1;
+  });
+  [1,2,3,4].forEach(n => {
+    document.getElementById('dot'+n).classList.toggle('active', n <= Math.max(1, active));
+  });
+}
+window.addEventListener('scroll', updateProgress);
+
+// ─── Form submit ────────────────────────────────────────────────────────────
+document.getElementById('regForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const btn = document.getElementById('submitBtn');
+  const spinner = document.getElementById('spinner');
+  const btnText = document.getElementById('btnText');
+
+  // Gather multi-select checkboxes
+  const identities = [...document.querySelectorAll('input[name="identity"]:checked')].map(c => c.value);
+  const otherIdentity = document.querySelector('input[name="identity_other"]').value;
+  if (otherIdentity && identities.includes('Other')) {
+    identities[identities.indexOf('Other')] = 'Other: ' + otherIdentity;
+  }
+
+  const engagements = [...document.querySelectorAll('input[name="interests"]:checked')].map(c => c.value);
+  const commitment = document.querySelector('input[name="commitment"]:checked');
+
+  // Basic validation
+  const required = ['full_name','email','phone','city','country','field_interest','why_joining'];
+  let valid = true;
+  required.forEach(name => {
+    const el = document.querySelector(`[name="${name}"]`);
+    if (!el.value.trim()) { el.style.borderColor = '#ff6b6b'; valid = false; }
+    else el.style.borderColor = '';
+  });
+  if (!commitment) { showToast('⚠️ Please select your commitment level'); valid = false; }
+  if (identities.length === 0) { showToast('⚠️ Please select at least one identity'); valid = false; }
+  if (!valid) return;
+
+  // Loading state
+  btn.disabled = true;
+  spinner.style.display = 'block';
+  btnText.textContent = 'Sending…';
+
+  const fd = new FormData(this);
+  const params = {
+    name:    fd.get('full_name'),
+    email:   fd.get('email'),
+    title:   'New Lumoint Community Registration',
+    message: `
+NEW LUMOINT COMMUNITY REGISTRATION 💡
+======================================
+Name:           ${fd.get('full_name')}
+Email:          ${fd.get('email')}
+Phone:          ${fd.get('phone')}
+Gender:         ${fd.get('gender') || 'Not specified'}
+Location:       ${fd.get('city')}, ${fd.get('country')}
+Identity:       ${identities.join(', ') || 'Not specified'}
+Field:          ${fd.get('field_interest')}
+Why joining:    ${fd.get('why_joining')}
+Goals:          ${fd.get('goals') || 'Not specified'}
+Commitment:     ${commitment ? commitment.value : 'Not specified'}
+Desired value:  ${fd.get('desired_value') || 'Not specified'}
+Interested in:  ${engagements.join(', ') || 'None selected'}
+Social handle:  ${fd.get('social_handle') || 'Not provided'}
+Anything else:  ${fd.get('anything_else') || 'Nothing'}
+    `.trim(),
+  };
+
+  try {
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params);
+    document.getElementById('regForm').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    console.error(err);
+    // Fallback: show success if EmailJS not configured yet
+    if (false) {
+      document.getElementById('regForm').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('⚠️ EmailJS not configured yet — see instructions in code');
+    } else {
+      showToast('❌ Error: ' + (err.text || err.message || JSON.stringify(err)));
+      btn.disabled = false;
+      spinner.style.display = 'none';
+      btnText.textContent = 'Join the Community';
+    }
+  }
+});
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
